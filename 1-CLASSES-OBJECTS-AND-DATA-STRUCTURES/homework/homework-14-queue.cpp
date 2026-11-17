@@ -73,6 +73,78 @@ using namespace std;
 
 
 /*  Solution  */
+struct Node {
+    int data;
+    Node* next;
+};
+
+class Queue {
+private:
+    Node* front;
+    Node* rear;
+    int count;
+
+
+    public:
+
+    Queue () {
+        front = nullptr;
+        rear = nullptr;
+        count = 0;
+    }
+    void enqueue(int value) {
+    Node* newNode = new Node;
+    newNode->data = value;
+    newNode->next = nullptr;
+
+    if (front == nullptr) {
+        front = newNode;
+        rear = newNode;
+    }
+    else {
+        rear->next = newNode;
+        rear = newNode;
+    }
+
+    count++;
+}
+
+int dequeue() {
+    if (front == nullptr) {
+        return -1;
+    }
+
+    Node* temp = front;
+    int value = temp->data;
+
+    front = front->next;
+    delete temp;
+
+    count--;
+
+    if (front == nullptr) {
+        rear = nullptr;
+    }
+
+    return value;
+}
+
+int peek() {
+    if (front == nullptr) {
+        return -1;
+    }
+
+    return front->data;
+}
+bool isEmpty() {
+    return front == nullptr;
+}
+
+int size() {
+    return count;
+}
+};
+
 
 
 

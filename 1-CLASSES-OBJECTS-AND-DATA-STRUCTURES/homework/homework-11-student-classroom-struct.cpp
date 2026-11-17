@@ -25,7 +25,15 @@ using namespace std;
 
 /* Solution */
 struct Student {
-    // Complete the code
+   string name;
+
+    
+    int rollNumber;
+
+    
+    int mathMarks;
+    int physicsMarks;
+    int chemistryMarks;
 };
 
 class Classroom {
@@ -33,7 +41,58 @@ class Classroom {
         vector<Student> students;
 
     public:
-        // Complete the code
+        void addStudent(Student student) {
+
+        
+        students.push_back(student);
+    }
+
+
+    // Displays the details of all students
+    void displayStudents() {
+
+        // Loop through every student in the vector
+        for (int i = 0; i < students.size(); ++i) {
+
+            cout << "Student " << i + 1 << endl;
+
+            cout << "Name: "
+                 << students[i].name << endl;
+
+            cout << "Roll Number: "
+                 << students[i].rollNumber << endl;
+
+            cout << "Maths Marks: "
+                 << students[i].mathMarks << endl;
+
+            cout << "Physics Marks: "
+                 << students[i].physicsMarks << endl;
+
+            cout << "Chemistry Marks: "
+                 << students[i].chemistryMarks << endl;
+
+            cout << endl;
+        }
+    }
+
+
+   
+    void displayAverageMarks() {
+
+       
+        for (int i = 0; i < students.size(); ++i) {
+
+            // Calculate the average
+            double average =
+                (students[i].mathMarks +
+                 students[i].physicsMarks +
+                 students[i].chemistryMarks) / 3.0;
+
+            cout << students[i].name
+                 << " - Average Marks: "
+                 << average << endl;
+        }
+    }
 };
 
 

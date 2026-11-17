@@ -27,7 +27,54 @@ using namespace std;
 
 
 /* Solution */
+class MathOperations {
+private:
+int result;
 
+public:
+
+// Constructor
+
+MathOperations (int initialResult) {
+    result = initialResult;
+}
+
+MathOperations& add(int val) {
+
+    result += val;
+    return *this;
+}
+
+ MathOperations& subtract(int val) {
+
+    result -= val;
+    return *this;
+ }
+
+  MathOperations& multiply(int val) {
+
+    result *= val;
+    return *this;
+  }
+
+  MathOperations& divide(int val) {
+
+        
+        if (val == 0) {
+            cout << "Error: Cannot divide by zero." << endl;
+            return *this;
+        }
+
+        result /= val;
+        return *this;
+    }
+
+  int getResult() {
+        return result;
+    }
+ 
+
+};
 
 
 

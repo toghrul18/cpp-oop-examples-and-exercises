@@ -1,4 +1,4 @@
-#include "LinkedList.h"
+#include <iostream>
 #include "LinkedList.h"
 
 /*
@@ -64,6 +64,84 @@
 
 
 /*  Solution  */
+
+ class LinkedListStack {
+    private:
+    LinkedList list;
+    Node *top;
+
+    public:
+
+    //Constructor
+    LinkedListStack () {
+        
+        top = nullptr;
+    }
+
+    LinkedListStack& push(int value) {
+        Node* newNode = new Node;
+    newNode->data = value;
+    newNode->next = top;
+    top = newNode;
+     return *this;
+    }
+    LinkedListStack& pop() {
+        if (top == nullptr) {
+            cout << "Nothing to pop (^_^)" << endl;
+            return *this;
+        }
+
+        Node* temp = top;
+        top = top->next;
+
+        list.remove(temp->data);
+
+        return *this;
+    }
+    void peek() {
+        if (top == nullptr) {
+            cout << "Nothing to peek (^_^)" << endl;
+            return;
+        }
+
+        cout << "Peek: [" << top->data << " | "
+             << top->next << "]" << endl;
+    }
+    int size() {
+    int count = 0;
+    Node* current = top;
+
+    while (current != nullptr) {
+        count++;
+        current = current->next;
+    }
+
+    return count;
+}
+void displayStack() {
+    Node* current = top;
+
+    cout << "Display Stack: ";
+
+    while (current != nullptr) {
+        cout << "[" << current->data << " | "
+             << current->next << "]";
+
+        if (current->next != nullptr) {
+            cout << " ---> ";
+        }
+
+        current = current->next;
+    }
+
+    cout << endl;
+}
+
+  
+
+ };
+    
+    
 
 
 
