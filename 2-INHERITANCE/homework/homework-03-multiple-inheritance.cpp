@@ -28,23 +28,70 @@ using namespace std;
 /* Starter Code: */
 
 class Project {
-    // ... (Same as provided code)
+    private:
+    string projectName;
+
+public:
+
+Project() : projectName("Untitled Project") {}
+
+    Project (const string& projectName):
+    projectName(projectName) {}
+
+    void displayProjectName() const {
+        cout << "Project: " << projectName << endl;
+    }
+        
 };
 
 class TeamMember {
-    // ... (Same as provided code)
+    private:
+    string memberName;
+
+    public:
+    TeamMember (const string& memberName):
+    memberName(memberName) {}
+
+    void displayTeamMember () const {
+        cout << "Team Member: "  << memberName << endl;
+    }
 };
 
 class Task {
-    // ... (Same as provided code)
+    private:
+    string taskName;
+
+    public:
+    Task (const string& taskName):
+    taskName(taskName) {}
+
+    void displayTaskName () const {
+        cout << "Task: " << taskName << endl;
+    }
 };
 
 class ProjectTeamMember : public Project, public TeamMember {
-    // ... (Same as provided code)
+
+    public:
+    ProjectTeamMember(const string& projectName, const string& memberName)
+    : Project(projectName), TeamMember(memberName) {
+}
+void displayProjectTeamMember () const {
+    displayProjectName();
+    displayTeamMember();
+}
 };
 
 class TeamMemberTask : public TeamMember, public Task {
-    // ... (Same as provided code)
+    public:
+    TeamMemberTask (const string& memberName, const string& taskName):
+    TeamMember(memberName), Task(taskName) {
+
+    }
+    void displayTeamMemberTask () const {
+        displayTeamMember();
+        displayTaskName();
+    }
 };
 
 
@@ -83,7 +130,7 @@ class TeamMemberTask : public TeamMember, public Task {
 
 int main() {
 
-    system("clear");
+    system("cls");
 
     ProjectTeamMember ptm("Project X", "Alice");
     TeamMemberTask tmt("Bob", "Code Review");

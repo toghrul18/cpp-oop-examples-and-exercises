@@ -55,6 +55,94 @@ using namespace std;
 
 /* Solution */
 
+class LibraryItem {
+    protected:
+    string title;
+    string authorOrDirector;
+    int publicationYear;
+
+    public:
+    //Constructor
+
+     LibraryItem(string title, string authorOrDirector, int publicationYear)
+    : title(title), authorOrDirector(authorOrDirector),
+      publicationYear(publicationYear) {}
+
+    // Method
+    virtual void displayInfo() {
+        cout << "Title: " << title << endl;
+        cout << "Author/Director: " << authorOrDirector << endl;
+        cout << "Publication Year: " << publicationYear << endl;
+    }    
+
+
+};
+
+class Book : public LibraryItem {
+
+private:
+    string ISBN;
+
+public:
+
+    // Constructor
+    Book(string title, string authorOrDirector, int publicationYear, string ISBN)
+        : LibraryItem(title, authorOrDirector, publicationYear),
+          ISBN(ISBN) {}
+
+    // Overridden method
+    void displayInfo() override {
+        cout << "Title: " << title << endl;
+        cout << "Author/Director: " << authorOrDirector << endl;
+        cout << "Publication Year: " << publicationYear << endl;
+        cout << "ISBN: " << ISBN << endl;
+    }
+
+};
+ 
+class DVD : public LibraryItem {
+
+private:
+    int runtime;
+
+public:
+
+    // Constructor
+    DVD(string title, string authorOrDirector, int publicationYear, int runtime)
+        : LibraryItem(title, authorOrDirector, publicationYear),
+          runtime(runtime) {}
+
+    // Overridden method
+    void displayInfo() override {
+        cout << "Title: " << title << endl;
+        cout << "Author/Director: " << authorOrDirector << endl;
+        cout << "Publication Year: " << publicationYear << endl;
+        cout << "Runtime: " << runtime << " minutes" << endl;
+    }
+
+};
+
+class Library {
+
+private:
+    vector<LibraryItem*> items;
+
+public:
+
+    // Add a new item
+    void addItem(LibraryItem* item) {
+        items.push_back(item);
+    }
+
+    // Display all items
+    void displayAllItems() {
+        for (LibraryItem* item : items) {
+            item->displayInfo();
+            cout << "------------------------" << endl;
+        }
+    }
+
+};
 
 
 int main() {

@@ -42,7 +42,35 @@ using namespace std;
 */
 
 /*    Solution    */
+class Person {
+    protected:
+    string name;
+    int age;
+    int grades;
 
+    public:
+
+    Person (string Personname, int Personage, int Persongrades):
+    name(Personname), age(Personage), grades(Persongrades){}
+
+    int GetGrades () const {
+        return grades;
+    }
+};
+
+class Teacher : public Person {
+
+public:
+
+    Teacher(string Teachername, int Teacherage, int Teachergrades)
+        : Person(Teachername, Teacherage, Teachergrades) {}
+
+    void ReviewGrades() {
+        cout << "Teacher " << name << " is reviewing grades: "
+             << grades << endl;
+    }
+
+};
 
 
 

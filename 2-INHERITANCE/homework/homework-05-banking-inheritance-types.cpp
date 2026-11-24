@@ -46,11 +46,93 @@ using namespace std;
 /*
     Solution
 */
+class Account {
+    protected:
+    int accountNumber;
+    string accountHolder;
+    double balance;
+
+    public:
+    Account (const int& accountNumber, const string& accountHolder, const double& balance):
+    accountNumber(accountNumber), accountHolder(accountHolder), balance(balance) {}
+
+    void deposit(double amount) {
+        balance += amount;
+
+        cout << "Deposit: " << amount << " Balance: " << balance << endl;
+    }
+
+
+    bool withdraw(double amount) {
+    if (amount > 0 && amount <= balance) {
+        balance -= amount;
+        return true;
+    }
+    else {
+        cout << "Insufficient Funds" << endl;
+        return false;
+    }
+}
+
+    
+    double getBalance() {
+        return balance;
+    }
+
+    
+};
+
+class SavingsAccount : public Account {
+
+    public:
+
+    SavingsAccount (const int& accountNumber, const string& accountHolder, const double& balance):
+    Account(accountNumber, accountHolder, balance) {}
+
+     void applyInterest(double interestRate) {
+    double interest = balance * interestRate;
+    balance += interest;
+
+    cout << "Interest Applied: Balance: " << balance << endl;
+}
+
+};
+
+class CheckingAccount : protected Account {
+     public:
+    CheckingAccount (const int& accountNumber, const string& accountHolder, const double& balance):
+    Account(accountNumber, accountHolder, balance) {}
+
+   void applyMonthlyFee(double monthlyFee) {
+    withdraw(monthlyFee);
+
+    cout << "Monthly Fee Applied: " << "Balance: " << balance << endl;
+}
+
+
+};
+
+class CreditCardAccount : private Account {
+
+    public:
+
+    CreditCardAccount (const int& accountNumber, const string& accountHolder, const double& balance):
+    Account(accountNumber, accountHolder, balance) {}
+
+    void makePurchase (double purchase) {
+        if (withdraw(purchase)) {
+            cout << "Purchase made: " << "Amount: " << purchase << " Balance: " << balance << endl;
+
+        }
+
+        
+    }
+};
 
 
 int main() {
 
-    system("clear");
+    system("cls");
 
     /*    Example Usage    */
 

@@ -55,8 +55,74 @@ using namespace std;
 
 
 /*  Solution  */
+class Vehicle {
+    protected:
+    int ID;
+    int maxSpeed;
+     public:
+     Vehicle (const int& ID, const int& maxSpeed):
+     ID(ID), maxSpeed(maxSpeed) {}
+
+     void displayInfo () const {
+
+        cout << "Vehicle ID: " << ID << ", Max Speed: " << maxSpeed << endl;
+     }
+
+};
+
+class Car : public Vehicle {
+    private:
+    int numDoors;
+    
+    public:
+    Car (const int& ID, const int& maxSpeed, const int& numDoors):
+    Vehicle (ID, maxSpeed), numDoors(numDoors) {}
+
+   double calculateFuelEfficiency(double distance, double fuelConsumed) const {
+    if (fuelConsumed != 0) {
+        return distance / fuelConsumed;
+    }
+    else {
+        return 0;
+    }
+}   
 
 
+
+};
+
+class Bus : public Vehicle {
+    private:
+    int maxPassengers;
+
+    public:
+
+    Bus (const int& ID, const int& maxSpeed, const int& maxPassengers):
+    Vehicle (ID, maxSpeed), maxPassengers(maxPassengers) {}
+
+   void announceNextStop(const string& nextStop) const {
+    cout << "Next stop: " << nextStop << endl;
+}
+
+};
+
+class Manager {
+    private:
+    vector<Vehicle*> vehicles;
+
+
+    public:
+
+    void addVehicle(Vehicle* vehicle) {
+        vehicles.push_back(vehicle);
+    }
+
+    void displayFleet() const {
+    for (int i = 0; i < vehicles.size(); i++) {
+        vehicles[i]->displayInfo();
+    }
+}
+};
 
 
 int main() {

@@ -89,18 +89,36 @@ class Enemy : public GameObject {
 
 class Character : public GameObject {
     public:
-        Character(const std::string& name, int level) : GameObject(name), level(level) {
+        Character(const std::string& name, int level, int experience) : GameObject(name), level(level), experience(experience) {
             // Specific initialization for characters
         }
 
         void displayInfoCharacter() {
             displayInfo();
             cout << "Level: " << level << "\n";
+            cout << "Experience: " << experience << "\n";
         }
 
     private:
         int level;
+        int experience;
 };
+
+class Weapon : public GameObject {
+    private:
+    int damage;
+
+    public:
+
+    Weapon (const string& name, int damage): GameObject(name), damage(damage) {}
+
+    void displayInfoWeapon() {
+        displayInfo();
+        cout << "Damage: " << damage << "\n";
+
+    }
+};
+
 
 
 int main() {
@@ -110,7 +128,8 @@ int main() {
     /*   Example Usage   */
     Player player("Hero", 100);
     Enemy enemy("Goblin", 20);
-    Character character("Adventurer", 5);
+    Character character("Adventurer", 5, 450);
+    Weapon sword("Iron Sword", 50);
 
     player.displayInfoPlayer();
     cout << endl;
@@ -119,6 +138,9 @@ int main() {
     cout << endl;
 
     character.displayInfoCharacter();
+    cout << endl;
+    
+    sword.displayInfoWeapon();
 
     /*
         [Output]
@@ -131,6 +153,7 @@ int main() {
 
         Name: Adventurer
         Level: 5
+        Experience: 450
     */
 
     return 0;
