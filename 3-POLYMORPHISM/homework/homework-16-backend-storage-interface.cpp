@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <fstream>
 
 using namespace std;
 
@@ -30,14 +31,33 @@ using namespace std;
 
 // Abstract interface for data storage
 class DataStorage {
+    public:
     // TODO: Declare pure virtual functions for storing and retrieving data
+    virtual void storeData(const string& data) = 0;
+    virtual string retrieveData() = 0;
+
+
     virtual ~DataStorage() {}   // Virtual destructor
 };
 
 
 // Concrete class implementing data storage using a file
 class FileStorage : public DataStorage {
+    public:
     // TODO: Implement functions to store and retrieve data using a file
+    void storeData(const string& data) override {
+        ofstream file("data.txt");
+        file << data;
+        file.close();
+    }
+
+    string retrieveData() override {
+        string data;
+        ifstream file("data.txt");
+        getline(file, data);
+        file.close();
+        return data;
+    }
 
     // Virtual destructor
     ~FileStorage() {
@@ -48,12 +68,23 @@ class FileStorage : public DataStorage {
 
 // Concrete class implementing data storage using a database
 class DatabaseStorage : public DataStorage {
+    public:
     // TODO: Implement functions to store and retrieve data using a database
+    void storeData(const string& data) override {
+    databaseData = data;
+    cout << "Stored in database: " << databaseData << endl;
+}
+
+string retrieveData() override {
+    return databaseData;
+}
 
     // Virtual destructor
     ~DatabaseStorage() {
         cout << "DatabaseStorage Destructor" << endl;
     }
+    private:
+    string databaseData;
 };
 
 

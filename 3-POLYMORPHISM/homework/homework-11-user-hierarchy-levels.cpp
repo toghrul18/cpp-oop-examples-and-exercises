@@ -32,7 +32,66 @@ using namespace std;
 
 /*
     Solution
+
 */ 
+
+class User{
+    public:
+   
+   User(string username): username(username) {}
+    
+   virtual void login() {
+        cout << username << " logged in." << endl;
+    }
+
+    virtual void performAction() {
+        cout << username << " performed an action." << endl;
+    }
+
+   virtual void viewProfile() {
+        cout << "Viewing the profile of: " << username << endl;
+    }
+
+     virtual void logout() {
+        cout << username << " logged out." << endl;
+    }
+
+    string getUsername() const {
+        return username;
+    }
+
+    virtual ~User() {}
+
+    protected:
+    string username;
+};
+
+class AdminUser : public User {
+    
+    public:
+ AdminUser(const string& username) : User(username) {}
+    
+};
+
+class ModeratorUser : public AdminUser {
+public:
+    ModeratorUser(const string& username) : AdminUser(username) {}
+
+    void moderateContent() {
+    cout << "Content moderated by " << getUsername() << endl;
+}
+};
+
+class ManagerUser : public AdminUser {
+    public:
+    ManagerUser(const string& username) : AdminUser(username) {}
+
+    void manageUsers() {
+    cout << "Users managed by " << getUsername() << endl;
+}
+};
+
+
 
 
 

@@ -47,6 +47,69 @@ using namespace std;
 
 /*  Solution:  */
 
+class Employee {
+    protected:
+    string name;
+    double baseSalary;
+
+    public:
+    Employee(string name, double baseSalary):
+    name(name), baseSalary(baseSalary) {}
+
+    virtual double calculateSalary() const {
+        return baseSalary;
+    } 
+
+    virtual void display() const {
+        cout << "Name: " << name << endl;
+        cout << "Salary: " << calculateSalary() << endl;
+    }
+
+    virtual ~Employee() {}
+};
+
+class Manager : public Employee {
+    private:
+    double bonus;
+
+    public:
+
+    Manager(string name, double baseSalary, double bonus):
+    Employee(name, baseSalary), bonus(bonus) {}
+
+    double calculateSalary() const override {
+        return baseSalary + bonus;
+    }
+
+    void display() const override {
+    cout << "Manager - " << name << endl;
+    cout << "Salary: " << calculateSalary() << endl;
+}  
+    
+
+
+
+};
+
+class Developer : public Employee {
+    private:
+    int numberOfProjects;
+
+    public:
+    Developer(string name, double baseSalary, int numberofProjects):
+    Employee(name, baseSalary), numberOfProjects(numberOfProjects) {}
+
+    double calculateSalary() const override {
+    return baseSalary + (numberOfProjects * 1000);
+}
+
+void display() const override {
+    cout << "Developer - " << name << endl;
+    cout << "Salary: " << calculateSalary() << endl;
+}  
+
+
+};
 
 
 
@@ -54,18 +117,24 @@ using namespace std;
 int main() {
 
     /*  Example Usage  */
-    const int numEmployees = 3;
+    const int numEmployees = 4;
     Employee* employees[numEmployees];
 
     employees[0] = new Manager("Alice", 50000, 10000);
-    employees[1] = new Developer("Bob", 60000, 5);
-    employees[2] = new Developer("Charlie", 55000, 3);
+    employees[1] = new Manager("David", 60000, 12000);
+    employees[2] = new Developer("Bob", 60000, 5);
+    employees[3] = new Developer("Charlie", 55000, 3);
 
+    // Display employee information
     for (int i = 0; i < numEmployees; i++) {
-        
+        employees[i]->display();
+        cout << endl;
     }
 
     // Clean up
+    for (int i = 0; i < numEmployees; i++) {
+        delete employees[i];
+    }
     
 
     return 0;

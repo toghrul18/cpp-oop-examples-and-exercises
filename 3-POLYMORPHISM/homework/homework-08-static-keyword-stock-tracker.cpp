@@ -24,6 +24,17 @@ using namespace std;
 */
 double trackStockPrice(string symbol, double currentPrice) {
     // your code
+    
+    static unordered_map<string, double> highestPrices;
+
+    if (highestPrices.find(symbol) == highestPrices.end()) {
+        highestPrices[symbol] = currentPrice;
+    }
+    else if (currentPrice > highestPrices[symbol]) {
+        highestPrices[symbol] = currentPrice;
+    }
+
+    return highestPrices[symbol];
 }
 
 
@@ -39,9 +50,37 @@ double trackStockPrice(string symbol, double currentPrice) {
     4. Implement a method to display the account details, including the account number and balance.
 */
 class BankAccount {
-    // your code
+private:
+    int accountNumber;
+    double balance;
+
+public:
+    static int totalAccounts;
+
+    BankAccount() : balance(0) {
+        accountNumber = totalAccounts + 1;
+        totalAccounts++;
+    }
+
+    void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+        }
+    }
+
+    void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+        }
+    }
+
+    void displayAccountDetails() const {
+        cout << "Account number: " << accountNumber
+             << "\nBalance: " << balance << endl;
+    }
 };
 
+int BankAccount::totalAccounts = 1000;
 
 
 /*
@@ -52,7 +91,37 @@ class BankAccount {
 */
 class OnlyOneInstance {
     // your code
+    private:
+    // Private constructor prevents direct object creation
+    OnlyOneInstance() {
+        cout << "Only one instance created!" << endl;
+    }
+
+public:
+    // Static method provides access to the single instance
+    static OnlyOneInstance& getInstance() {
+        static OnlyOneInstance instance;
+        return instance;
+    }
+
+    void displayMessage() {
+        cout << "Hello from the Singleton instance!" << endl;
+    }
 };
+
+int main() {
+
+    OnlyOneInstance& obj1 = OnlyOneInstance::getInstance();
+    OnlyOneInstance& obj2 = OnlyOneInstance::getInstance();
+
+    obj1.displayMessage();
+
+    if (&obj1 == &obj2) {
+        cout << "Both references point to the same instance." << endl;
+    }
+
+    return 0;
+}
 
 
 
@@ -74,6 +143,61 @@ static int primes[100] = {0};   // Static cache for Prime numbers
 
 void generateAndCachePrimes(int limit) {
     // your code
+    static int primes[100] = {0};
+    static int primeCount = 0;
+    static int lastChecked = 1;
+
+    for (int num = lastChecked + 1; num <= limit; num++) {
+
+        bool isPrime = true;
+
+        for (int i = 2; i * i <= num; i++) {
+            if (num % i == 0) {
+                isPrime = false;
+                break;
+            }
+        }
+
+        if (isPrime && num > 1 && primeCount < 100) {
+            primes[primeCount] = num;
+            primeCount++;
+        }
+    }
+
+    lastChecked = limit;
+
+    cout << "Prime numbers up to " << limit << ": ";
+
+    for (int i = 0; i < primeCount; i++) {
+        if (primes[i] <= limit) {
+            cout << primes[i] << " ";
+        }
+    }
+
+    cout << endl;
+}
+
+int main() {
+
+    int choice;
+
+    do {
+        cout << "\n1. Generate prime numbers";
+        cout << "\n2. Exit";
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            int limit;
+            cout << "Enter the limit: ";
+            cin >> limit;
+
+            generateAndCachePrimes(limit);
+        }
+
+    } while (choice != 2);
+
+    return 0;
 }
 
 

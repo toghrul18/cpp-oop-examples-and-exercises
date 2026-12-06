@@ -44,11 +44,70 @@ using namespace std;
 
 // TODO: Identify common functionalities for the Shape interface
 
+class Shape {
+    public:
+    virtual void draw() = 0;
+    virtual double calculateArea() = 0;
+    virtual void resize(double factor) = 0;
+
+    virtual ~Shape() = default;
+    
+};
+
 
 // TODO: Consider partial implementation in an abstract class named DrawableShape
+class DrawableShape : public Shape {
+    public:
+    void draw() override{
+    cout << "Drawing a shape..." << endl;
+}
+    virtual double calculateArea() override = 0;
+    virtual void resize(double factor) override = 0;
 
+    virtual ~DrawableShape() override = default;
+};
 
 // TODO: Implement concrete classes (e.g., Circle and Square) inheriting from the interface or abstract class
+class Circle : public DrawableShape {
+   private:
+    double radius;
+
+    public:
+    Circle(double radius): radius(radius) {}
+
+           
+    
+
+    double calculateArea() override {
+        return 3.14159265359 * radius * radius;
+    }
+
+    void resize(double factor) override {
+    radius = radius * factor;
+}
+~Circle() override = default;
+};
+
+class Square : public DrawableShape {
+    private:
+    double side;
+
+    public:
+    Square(double s) : side(s) {}
+
+    double calculateArea() override {
+    return side * side;
+}
+
+void resize(double factor) override {
+    side = side * factor;
+}
+
+    ~Square() override = default;
+};
+    
+
+
 
 
 int main() {

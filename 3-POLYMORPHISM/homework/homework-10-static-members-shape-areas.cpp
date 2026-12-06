@@ -23,26 +23,52 @@ using namespace std;
 */
 
 class Shape {
-    public:
-        // Static method to compare the areas of two shapes
-        // Hint: You'll need to access the CalculateArea static methods in the derived classes.
+public:
+    static void CompareAreas(double radius, double width, double height);
 };
 
 class Circle : public Shape {
-    public:
-        Circle(double radius) : radius(radius) {}
+public:
+    Circle(double radius) : radius(radius) {}
 
-        // Static method to calculate the area of a circle
-        // Hint: Use the formula for calculating the area of a circle (A = π * r^2)
+    static double CalculateArea(double radius) {
+        return 3.14159265359 * radius * radius;
+    }
+
+private:
+    double radius;
 };
 
 class Rectangle : public Shape {
-    public:
-        Rectangle(double width, double height) : width(width), height(height) {}
+public:
+    Rectangle(double width, double height) : width(width), height(height) {}
 
-        // Static method to calculate the area of a rectangle
-        // Hint: Use the formula for calculating the area of a rectangle (A = width * height)
+    static double CalculateArea(double width, double height) {
+        return width * height;
+    }
+
+private:
+    double width;
+    double height;
+
+
+
 };
+
+ void Shape::CompareAreas(double radius, double width, double height) {
+    double circleArea = Circle::CalculateArea(radius);
+    double rectangleArea = Rectangle::CalculateArea(width, height);
+
+    if (circleArea > rectangleArea) {
+        cout << "Circle has a larger area";
+    }
+    else if (rectangleArea > circleArea) {
+        cout << "Rectangle has a larger area";
+    }
+    else {
+        cout << "Areas are equal";
+    }
+}
 
 int main() {
     double circleRadius, rectWidth, rectHeight;
@@ -53,9 +79,13 @@ int main() {
     cout << "Enter the width and height of a rectangle: ";
     cin >> rectWidth >> rectHeight;
 
-    // Calculate and display the areas using the static methods
+    double circleArea = Circle::CalculateArea(circleRadius);
+    double rectangleArea = Rectangle::CalculateArea(rectWidth, rectHeight);
 
-    // Implement comparisons of areas using the static method in the Shape class
+    cout << "Circle area: " << circleArea << endl;
+    cout << "Rectangle area: " << rectangleArea << endl;
+
+    Shape::CompareAreas(circleRadius, rectWidth, rectHeight);
 
     return 0;
 }

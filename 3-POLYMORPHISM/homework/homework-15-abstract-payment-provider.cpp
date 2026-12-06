@@ -43,30 +43,48 @@ using namespace std;
 class PaymentMethod {
     public:
         // TODO: Add a pure virtual function to process payment
+        virtual void processPayment(double amount) = 0;
 
         // TODO: Add a common function to log payment attempts
+        void logPaymentAttempt(double amount) {
+    cout << "Payment attempt: " << amount << " logged." << endl;
+}
 };
 
 // Concrete subclass for processing credit card payments
 class CreditCardPayment : public PaymentMethod {
     public:
         // TODO: Implement the processPayment function
+
+        void processPayment(double amount) override {
+            cout << "Payment processed using the credit card. " << amount << endl;
+        }
 };
 
 // Concrete subclass for processing PayPal payments
 class PayPalPayment : public PaymentMethod {
     public:
         // TODO: Implement the processPayment function
+        void processPayment(double amount) override {
+            cout << "Payment processed using PayPal. " << amount << endl;
+        }
 };
 
 
 int main() {
 
     // TODO: Create instances of CreditCardPayment and PayPalPayment
+    CreditCardPayment creditcardpayment;
+    PayPalPayment paypalpayment;
 
     // TODO: Log payment attempts for different amounts
+    creditcardpayment.logPaymentAttempt(150.60);
+    paypalpayment.logPaymentAttempt(170.25);
 
     // TODO: Process payments using each payment method
+    creditcardpayment.processPayment(150.60);
+    paypalpayment.processPayment(170.25);
+
 
     return 0;
 }

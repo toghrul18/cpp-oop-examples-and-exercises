@@ -50,7 +50,7 @@ class MathOperations {
         double add(double a, double b) {
             return a + b;
         }
-};
+}; // compile time polymorhism due to method overloading
 
 class Complex {
     public:
@@ -64,7 +64,7 @@ class Complex {
             result.imag = imag + other.imag;
             return result;
         }
-};
+}; // compile-time polymorphism through operator overloading.
 
 class Shape {
     public:
@@ -86,7 +86,7 @@ class Square : public Shape {
         void draw() const override {
             cout << "Drawing a Square" << endl;
         }
-};
+}; // run-time polimorphism because this polymorphism depends which obcect you will call
 
 
 int main() {

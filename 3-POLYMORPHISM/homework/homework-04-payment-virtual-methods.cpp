@@ -40,7 +40,7 @@ class Payment {
         string getStatus() const { return status; }
 
         // Decide which methods should be virtual and make them so.
-        
+        virtual void processPayment() = 0;
 
         virtual ~Payment() {}
 
@@ -55,7 +55,7 @@ class CreditCardPayment : public Payment {
     public:
         CreditCardPayment(const string& cardType) : cardType(cardType) {}
 
-        void authorizePayment() {
+        void authorizePayment() override {
             cout << "Authorizing Credit Card Payment of " << getAmount() << " " << getCurrency() << " (Card Type: " << cardType << ")" << endl;
             setStatus("Authorized");
         }
@@ -72,7 +72,7 @@ class DebitCardPayment : public Payment {
     public:
         DebitCardPayment(const string& cardType) : cardType(cardType) {}
 
-        void verifyFunds() {
+        void verifyFunds() override{
             cout << "Verifying Funds for Debit Card Payment of " << getAmount() << " " << getCurrency() << " (Card Type: " << cardType << ")" << endl;
             setStatus("Funds Verified");
         }
@@ -89,7 +89,7 @@ class PayPalPayment : public Payment {
     public:
         PayPalPayment(const string& email) : email(email) {}
 
-        void executePayment() {
+        void executePayment() override{
             cout << "Executing PayPal Payment of " << getAmount() << " " << getCurrency() << " (Email: " << email << ")" << endl;
             setStatus("Executed");
         }

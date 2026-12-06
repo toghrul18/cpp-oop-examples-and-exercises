@@ -69,11 +69,128 @@ using namespace std;
 
 // Solution
 
+class LibraryItem {
+    protected:
+    string title;
+    int year;
+    bool isCheckedOut;
+
+public:
+    LibraryItem(string title, int year)
+        : title(title), year(year), isCheckedOut(false) {}
+        
+        virtual void checkout () {
+            isCheckedOut = true;
+            cout << "Item checked out." << endl;
+}
+
+         virtual void checkin () {
+            isCheckedOut = false;
+            cout << "Item checked in." << endl;
+         }
+
+         virtual void displayInfo () {
+            cout << "Book Title: " << title << "\n";
+            cout << "Year: " << year << "\n";
+            cout << "Status: "
+             << (isCheckedOut ? "Checked out" : "Checked in")
+             << "\n";
+         }
+
+};
+
+class Book : public LibraryItem {
+    private:
+    string author;
+
+    public:
+
+    Book (string title, int year, string author):
+    LibraryItem(title, year), author(author) {}
+
+    void displayInfo() override {
+        cout << "Book Title: " << title << "\n";
+        cout << "Author: " << author << "\n";
+        cout << "Year: " << year << "\n";
+            cout << "Status: "
+             << (isCheckedOut ? "Checked out" : "Checked in")
+             << "\n";
+    }
+};
+
+class EBook : public LibraryItem {
+    private:
+    string format;
+
+    public:
+
+    EBook(string title, int year, string format):
+    LibraryItem(title, year), format(format) {}
+
+    void displayInfo() override {
+        cout << "EBook Title: " << title << "\n";
+        cout << "Format: " << format << "\n";
+        cout << "Year: " << year << "\n";
+            cout << "Status: "
+             << (isCheckedOut ? "Checked out" : "Checked in")
+             << "\n";
+    }
+};
+
+class AudioCD : public LibraryItem {
+    private:
+    string artist;
+
+    public:
+
+    AudioCD(string title, int year, string artist):
+    LibraryItem(title, year), artist(artist) {}
+
+    void displayInfo() override {
+        cout << "Audio CD Title: " << title << "\n";
+        cout << "Artist: " << artist << "\n";
+        cout << "Year: " << year << "\n";
+            cout << "Status: "
+             << (isCheckedOut ? "Checked out" : "Checked in")
+             << "\n";
+    }
+
+};
+
 
 
 int main() {
 
     /*      Example usage:     */ 
+
+    system("cls");
+
+    /*   Example Usage   */
+    Book book("The Great Gatsby", 1925, "F. Scott Fitzgerald");
+
+    EBook ebook("The Hitchhiker's Guide to the Galaxy", 1979, "EPUB");
+
+    AudioCD audiocd("Abbey Road", 1969, "The Beatles");
+
+    LibraryItem* items[] = { &book, &ebook, &audiocd };
+
+    for (int i = 0; i < 3; i++) {
+        items[i]->checkout();
+    }
+
+    
+    items[1]->checkin();
+
+    
+    for (int i = 0; i < 3; i++) {
+        items[i]->displayInfo();
+        cout << endl;
+    }
+   
+
+     
+    
+    
 
     
 

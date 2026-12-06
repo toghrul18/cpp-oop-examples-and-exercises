@@ -40,16 +40,58 @@ using namespace std;
 
 
 class Account {
+    protected:
+    int accountNumber;
+    double balance;
+    
     public:
         // Constructor, virtual destructor, and methods go here
+
+        Account(const int accountNumber, const double balance):
+        accountNumber(accountNumber), balance(balance) {}
+
+        virtual void deposit(double ammount) {
+            balance += ammount;
+        }
+
+        virtual ~Account() {}
+
+        virtual void withdraw(double amount) {
+                    balance -= amount;
+        }
+
+        virtual void displayBalance() {
+    cout << "Account Balance: " << balance << endl;
+}
+    
 
         
 };
 
 
 class SavingsAccount : public Account {
+    private:
+    double interestRate;
+    
     public:
         // Constructor and overridden methods go here
+
+    SavingsAccount(int accountNumber, double balance, double interestRate)
+    : Account(accountNumber, balance), interestRate(interestRate) {}
+
+    void displayBalance() override {
+    cout << "Savings Account Balance: " << balance << endl;
+    cout << "Interest Rate: " << interestRate << "%" << endl;
+}
+    
+    void withdraw(double amount) override {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+        } else {
+            cout << "Invalid withdrawal" << endl;
+        }
+    }
+
 
         
 };
@@ -59,14 +101,40 @@ class CheckingAccount : public Account {
     public:
         // Constructor and overridden methods go here
 
+    CheckingAccount(int accountNumber, double balance)
+    : Account(accountNumber, balance) {}
+
+    void displayBalance() override {
+    cout << "Checking account: " << balance << endl;
+}
+
+void withdraw(double amount) override {
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+        } else {
+            cout << "Invalid withdrawal" << endl;
+        }
+    }
+
         
 };
 
 
 int main() {
     // Create instances of SavingsAccount and CheckingAccount
+Account* savings = new SavingsAccount(1001, 1000.0, 3.0);
+Account* checking = new CheckingAccount(2001, 2000.0);
     // Deposit and withdraw funds, display balances
+    savings->deposit(500.0);
+    savings->withdraw(200.0);
+
+    checking->deposit(300.0);
+    checking->withdraw(500.0);
+    savings->displayBalance();
+    checking->displayBalance();
     // Properly clean up objects
+    delete savings;
+    delete checking;
 
     /*
         Erase: 

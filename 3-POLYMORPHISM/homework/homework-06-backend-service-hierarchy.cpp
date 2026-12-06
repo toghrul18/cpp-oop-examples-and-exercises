@@ -42,6 +42,55 @@ using namespace std;
 
 /*  Solution:  */
 
+class BackendService {
+  public:
+
+  void connect () {
+
+    cout << "Connected to a generic backend service." << endl;
+  }
+
+  virtual void performTask () {
+    
+    cout << "Performing a generic task." << endl;
+  }
+};
+
+class DatabaseService : public BackendService {
+  public:
+
+  void connect (const string& connectionString) {
+
+    cout << "Connected to database: " << connectionString << endl;
+  }
+
+  void performTask () override {
+    
+    cout << "Performing a database-specific task." << endl;
+  }
+
+};
+
+class APIService : public BackendService {
+public:
+
+void connect (const string& apiKey) {
+
+    cout << "Connected to an API with the given API key: " << apiKey << endl;
+  }
+
+  void performTask () override {
+    
+    cout << "Performing an API-specific task." << endl;
+  }
+
+  void connect() {
+    cout << "Connected to API without an API key." << endl;
+}
+
+
+};
+
 
 
 

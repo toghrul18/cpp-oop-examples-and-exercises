@@ -31,6 +31,7 @@ using namespace std;
 
 /*
     Solution:
+    - move()
         
 */
 
@@ -61,6 +62,8 @@ using namespace std;
 
 /*
     Solution:
+    - calculateTax()
+    - calculateShipping()
         
 */
 
@@ -93,6 +96,8 @@ using namespace std;
 
 /*
     Solution:
+     - manageUsers()
+     - postContent()
 
     
 */

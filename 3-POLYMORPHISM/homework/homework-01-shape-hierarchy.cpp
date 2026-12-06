@@ -46,7 +46,78 @@ using namespace std;
 
 // Solution:
 
+class Shape {
 
+    private:
+    string name;
+    public:
+         Shape (string name): name(name) {}
+
+         virtual void draw () {
+            cout << "Drawing a: " << name << endl;
+         }
+};
+
+
+class Circle : public Shape {
+    private:
+        double radius;
+
+    public:
+        Circle(const string& name, double radius)
+    : Shape(name), radius(radius) {}
+
+        void draw() override {
+            cout << "Drawing a circle with radius " << radius << endl;
+        }
+};
+
+
+
+
+class Rectangle : public Shape {
+    private:
+        double width;
+        double length;
+
+    public:
+       Rectangle(const string& name, double w, double l)
+    : Shape(name), width(w), length(l) {}
+
+        void draw() override {
+            cout << "Drawing a rectangle with length " << length
+         << " and width " << width << endl;
+        }
+};
+
+class Square : public Shape {
+private:
+    double side;
+
+public:
+    Square(const string& name, double s) : Shape("Square"), side(s) {}
+
+    void draw() override {
+        cout << "Drawing a square with side "
+             << side << endl;
+    }
+};
+
+// Triangle class
+class Triangle : public Shape {
+private:
+    double base;
+    double height;
+
+public:
+    Triangle(const string& name, double b, double h)
+        : Shape(name), base(b), height(h) {}
+
+    void draw() override {
+        cout << "Drawing a triangle with base "
+             << base << " and height " << height << endl;
+    }
+};
 
 int main() {
 

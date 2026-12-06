@@ -43,10 +43,62 @@ using namespace std;
 #include <vector>
 
 // TODO: Define ProductManager interface
+class ProductManager {
+public:
+    virtual void displayProductDetails(int productId) = 0;
+
+    virtual ~ProductManager() = default;
+};
 
 // TODO: Define AbstractCart abstract class
+class AbstractCart : public ProductManager {
+    private:
+    vector<int> cart;
+    public:
+    virtual void displayProductDetails(int productId) override = 0;
+
+    void addToCart(int productId) {
+    cart.push_back(productId);
+}
+
+void removeFromCart(int productId) {
+    for (int i = 0; i < cart.size(); i++) {
+        if (cart[i] == productId) {
+            cart.erase(cart.begin() + i);
+            break;
+        }
+    }
+}
+void displayCart() {
+    for(int i = 0; i < cart.size(); i++) {
+        cout << cart[i] << endl; 
+    }
+}
+virtual void checkout() = 0;
+};
 
 // TODO: Implement OnlineStore class
+class OnlineStore : public AbstractCart {
+    public:
+
+   void displayProductDetails(int productId) override {
+        cout << "Product details: " << productId << endl;
+    }
+
+    void checkout() override {
+        cout << "Checking out through Online Store..." << endl;
+    }
+};
+
+class MobileApp : public AbstractCart {
+    public:
+    void displayProductDetails(int productId) override {
+        cout << "Product details: " << productId << endl;
+    }
+    void checkout() override {
+        cout << "Checking out through Mobile application..." << endl;
+    }
+};
 
 // TODO: Implement MobileApp class
 
